@@ -14,7 +14,7 @@
         <div class="form-grp">
             <label class="form-name">Firstname</label>
             <input type="text" placeholder="Enter you Name" class="form-field" id="firstname" />
-            <span  style="display:none"  id="firstnameerror">FirstName should be contain 3 chars</span>
+            <span style="display:none" id="firstnameerror">FirstName should be contain 3 chars</span>
 
         </div>
         <div class="form-grp">
@@ -24,12 +24,17 @@
         <div class="form-grp">
             <label class="form-name">Email</label>
             <input type="text" placeholder="Enter you email" class="form-field" id="email" />
-            <span  style="display:none"  id="emailerror">Enter a valid email</span>
+            <span style="display:none" id="emailerror">Enter a valid email</span>
         </div>
         <div class="form-grp">
             <label class="form-name">Passwaord</label>
             <input type="text" placeholder="Enter you Password" class="form-field" id="password" />
         </div>
+        <div class="form-grp">
+            <label class="form-name">Age</label>
+            <input type="text" placeholder="Enter you Age" class="form-field" id="age" />
+        </div>
+
         <div class="form-grp">
             <label class="form-name">Age</label>
             <input type="text" placeholder="Enter you Age" class="form-field" id="age" />
@@ -60,18 +65,18 @@
 
         // Firstname
 
-         if (userfirstname == "") {
-             document.getElementById('firstname').style = "border:2px solid red";
+        if (userfirstname == "") {
+            document.getElementById('firstname').style = "border:2px solid red";
         } else {
-            var firstnameLength = userfirstname.length; 
+            var firstnameLength = userfirstname.length;
 
-            if( firstnameLength >= 3 ){
+            if (firstnameLength >= 3) {
                 document.getElementById('firstnameerror').style = "display:none";
-            }else{
+            } else {
                 document.getElementById('firstnameerror').style = "display:inline";
             }
-             document.getElementById('firstname').style = "border:2px solid green";
-         }
+            document.getElementById('firstname').style = "border:2px solid green";
+        }
 
 
 
@@ -82,24 +87,24 @@
         } else {
             if (emailpattern.test(useremail) == false) {
                 document.getElementById('email').style = "border:2px solid red";
-             
+
             } else {
                 document.getElementById('email').style = "border:2px solid green";
-               
+
             }
         }
 
 
         //password
-          if (userpassword == "") {
+        if (userpassword == "") {
             document.getElementById('password').style = "border:2px solid red";
         } else {
-            if(passwordpattern.test(userpassword) == false){
-            document.getElementById('password').style = "border:2px solid red";
-            }else{
-                  document.getElementById('password').style = "border:2px solid green";
+            if (passwordpattern.test(userpassword) == false) {
+                document.getElementById('password').style = "border:2px solid red";
+            } else {
+                document.getElementById('password').style = "border:2px solid green";
             }
-         
+
         }
 
 
