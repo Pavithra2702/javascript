@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JD Intro</title>
+    <link href="style.css" rel="stylesheet">
+</head>
+
+<body>
+    <section id="form">
+        <h1>Sign up</h1>
+        <div class="form-grp">
+            <label class="form-name">Firstname</label>
+            <input type="text" placeholder="Enter you Name" class="form-field" id="firstname" />
+            <span  style="display:none"  id="firstnameerror">FirstName should be contain 3 chars</span>
+
+        </div>
+        <div class="form-grp">
+            <label class="form-name">lastname</label>
+            <input type="text" placeholder="Enter you Name" class="form-field" id="lastname" />
+        </div>
+        <div class="form-grp">
+            <label class="form-name">Email</label>
+            <input type="text" placeholder="Enter you email" class="form-field" id="email" />
+            <span  style="display:none"  id="emailerror">Enter a valid email</span>
+        </div>
+        <div class="form-grp">
+            <label class="form-name">Passwaord</label>
+            <input type="text" placeholder="Enter you Password" class="form-field" id="password" />
+        </div>
+        <div class="form-grp">
+            <label class="form-name">Age</label>
+            <input type="text" placeholder="Enter you Age" class="form-field" id="age" />
+        </div>
+
+        <input type="button" value="Submit" class="form-btn" onclick="Validateform()" />
+
+    </section>
+</body>
+
+</html>
+
+<script>
+    function Validateform() {
+        var userfirstname = document.getElementById('firstname').value;
+        var userlastname = document.getElementById('lastname').value;
+        var useremail = document.getElementById('email').value;
+        var userpassword = document.getElementById('password').value;
+        var userage = document.getElementById('age').value;
+        var emailpattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        var passwordpattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@.#$!%*?&])[A-Za-z\d@.#$!%*?&]{8,15}$/;
+
+        // console.log("---firstname-->>>>>>>", userfirstname);
+        // console.log("---lastname-->>>>>>>", userlastname);
+        // console.log("---email-->>>>>>>", useremail);
+        // console.log("---password-->>>>>>>", userpassword);
+        // console.log("---age-->>>>>>>", userage);
+
+        // Firstname
+
+         if (userfirstname == "") {
+             document.getElementById('firstname').style = "border:2px solid red";
+        } else {
+            var firstnameLength = userfirstname.length; 
+
+            if( firstnameLength >= 3 ){
+                document.getElementById('firstnameerror').style = "display:none";
+            }else{
+                document.getElementById('firstnameerror').style = "display:inline";
+            }
+             document.getElementById('firstname').style = "border:2px solid green";
+         }
+
+
+
+        //email
+        if (useremail == "") {
+            document.getElementById('email').style = "border:2px solid red";
+
+        } else {
+            if (emailpattern.test(useremail) == false) {
+                document.getElementById('email').style = "border:2px solid red";
+             
+            } else {
+                document.getElementById('email').style = "border:2px solid green";
+               
+            }
+        }
+
+
+        //password
+          if (userpassword == "") {
+            document.getElementById('password').style = "border:2px solid red";
+        } else {
+            if(passwordpattern.test(userpassword) == false){
+            document.getElementById('password').style = "border:2px solid red";
+            }else{
+                  document.getElementById('password').style = "border:2px solid green";
+            }
+         
+        }
+
+
+
+
+
+
+    }
+</script>
